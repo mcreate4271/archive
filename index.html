@@ -101,6 +101,57 @@ body{background-color:var(--paper);background-image:radial-gradient(#17171712 .7
 }
 @media(max-width:380px){.hero-photo{height:68svh!important;min-height:420px!important}.specimen-image{height:72vw!important}.specimen:nth-child(8n + 2) .specimen-image,.specimen:nth-child(8n + 4) .specimen-image{height:88vw!important}}
 </style>
+<style>
+.compare-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:64px 22px;align-items:start;padding:25px 0 10px}
+.compare-record{min-width:0;border-top:3px solid var(--ink);padding-top:12px}
+.compare-record-head{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:12px;font:11px var(--mono);letter-spacing:.1em}
+.compare-record-head strong{font:900 clamp(20px,2vw,30px) var(--sans);letter-spacing:-.04em}
+.remove-compare{border:1px solid var(--ink);background:transparent;padding:8px 10px;font:9px var(--mono);letter-spacing:.08em}
+.remove-compare:hover{background:var(--ink);color:var(--lime)}
+.compare-card-layout{display:grid;grid-template-columns:minmax(0,1.18fr) minmax(190px,.82fr);gap:16px;align-items:start}
+.compare-photo{position:relative;margin:0;background:#d2d0c6;border:7px solid var(--paper);outline:2px solid var(--ink);box-shadow:8px 9px 0 var(--lime);overflow:hidden}
+.compare-record:nth-child(2n) .compare-photo{box-shadow:8px 9px 0 var(--red)}
+.compare-photo img{display:block;width:100%;height:clamp(340px,37vw,590px);object-fit:contain}
+.compare-photo figcaption{position:absolute;right:10px;bottom:10px;background:var(--ink);color:var(--lime);padding:7px 9px;font:10px var(--mono);letter-spacing:.08em}
+.compare-record-data{min-width:0}
+.compare-height{display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;gap:10px;margin:0 0 12px;padding:15px 18px;background:var(--paper);border:2px solid var(--ink);border-left:10px solid var(--lime)}
+.compare-height-label{font:10px var(--mono);letter-spacing:.1em}
+.compare-height-value{font:900 clamp(23px,3vw,42px)/1.12 var(--sans);letter-spacing:-.07em;text-align:left;overflow-wrap:anywhere}
+.compare-height-value.unknown{color:var(--red);font:900 clamp(22px,2.7vw,34px)/1 var(--mono);letter-spacing:.02em}
+.compare-tags{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--ink);border-left:1px solid var(--ink)}
+.compare-tag{min-width:0;padding:11px 12px;border-right:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+.compare-tag dt{font:9px var(--mono);letter-spacing:.08em;color:var(--muted);margin-bottom:7px}
+.compare-tag dd{margin:0;font:600 12px/1.65 var(--sans);overflow-wrap:anywhere}
+.compare-tag dd.unknown{color:var(--red);font:800 11px var(--mono);letter-spacing:.08em}
+.compare-tag-wide{grid-column:1/-1}
+@media(max-width:700px){.compare-gallery{grid-template-columns:1fr;gap:48px}.compare-card-layout{grid-template-columns:1fr}.compare-photo img{height:clamp(360px,88vw,620px)}.compare-record-head strong{font-size:24px}.compare-height{padding:12px}.compare-tags{grid-template-columns:1fr 1fr}}
+</style>
+
+<style id="annotation-updates">
+.hero-photo .hero-slide{opacity:0;transition:opacity .7s ease}.hero-photo .hero-slide.is-active{opacity:1}.hero-copy blockquote{max-width:13em;text-wrap:pretty}.strip-copy h2{font-size:clamp(38px,4.8vw,66px);font-weight:500;line-height:1.42;letter-spacing:-.04em}.filter-wrap{grid-template-columns:repeat(8,minmax(0,1fr));align-items:end}.search-box,.filter{min-width:0}.filter-actions{grid-column:1/-1;display:flex;align-items:center;gap:10px}.apply-filter,.clear-filter{height:40px;padding:0 15px;font:10px var(--mono);letter-spacing:.04em}.apply-filter{border:1px solid var(--lime);background:var(--lime);color:var(--ink);font-weight:700}.apply-filter:hover{background:transparent;color:var(--lime)}.clear-filter{border:1px solid #777;border-radius:999px;background:transparent;color:var(--paper);font-weight:500;transition:background .2s,color .2s,border-color .2s}.clear-filter:hover{border-color:var(--paper);background:var(--paper);color:var(--ink)}.clear-filter span{font-size:14px;vertical-align:-1px;margin-right:3px}
+@media(max-width:1050px){.filter-wrap{grid-template-columns:repeat(3,minmax(0,1fr))}.search-box{grid-column:span 2}.filter-actions{grid-column:1/-1}}
+@media(max-width:700px){.filter-wrap{grid-template-columns:repeat(2,minmax(0,1fr))}.search-box{grid-column:span 2}.filter-actions{grid-column:span 2;justify-content:space-between}.apply-filter{flex:1}.strip-copy h2{font-size:clamp(31px,8vw,42px)}}
+@media(prefers-reduced-motion:reduce){.hero-photo .hero-slide{transition:none}}
+</style>
+
+<style id="comment-revision">
+.filter-actions{justify-content:flex-end;gap:14px}.apply-filter{border:1px solid var(--lime);background:transparent;color:var(--lime);padding:0 16px;font-weight:600}.apply-filter:hover{background:var(--lime);color:var(--ink)}.clear-filter{height:40px;border:0;border-radius:0;padding:0 8px;color:#aaa;background:transparent}.clear-filter:hover{background:transparent;color:var(--paper)}.clear-filter span{display:inline-grid;place-items:center;width:18px;height:18px;margin-right:5px;border:1px solid currentColor;border-radius:50%;font-size:12px;vertical-align:middle}.filter-note{align-items:center}.compare-selected{display:inline-flex;align-items:center;gap:9px;white-space:nowrap;padding:9px 12px;border:1px solid var(--lime);background:transparent;color:var(--lime);font:10px var(--mono);letter-spacing:.02em;transition:background .2s,color .2s}.compare-selected:hover:not(:disabled){background:var(--lime);color:var(--ink)}.compare-selected:disabled{opacity:.42;cursor:not-allowed}.compare-selected .compare-count{display:inline-grid;place-items:center;width:auto;height:auto;margin:0;padding-left:9px;border-left:1px solid currentColor;border-radius:0;background:transparent;color:inherit;font:inherit}.select-compare{width:max-content;max-width:100%;margin-top:14px;padding:8px 11px;border:1px solid #777;background:transparent;color:#d0d0c7;font-size:10px;letter-spacing:.03em;transition:border-color .2s,color .2s,background .2s}.select-compare:hover,.select-compare:has(input:focus-visible){border-color:var(--lime);color:var(--lime)}.select-compare:has(input:checked){border-color:var(--lime);background:#d9f04a12;color:var(--lime)}.select-compare input{width:17px;height:17px;flex:none;border:1.5px solid var(--lime)}.compare-gallery{grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:36px 16px}.compare-record-head{gap:8px;margin-bottom:10px}.compare-record-head strong{font-size:clamp(16px,1.5vw,22px)}.remove-compare{padding:6px 8px;font-size:8px}.compare-card-layout{grid-template-columns:1fr;gap:12px}.compare-photo img{height:clamp(230px,24vw,360px)}.compare-height{gap:7px;margin-bottom:9px;padding:11px 12px;border-left-width:7px}.compare-height-value{font-size:clamp(22px,2vw,32px)}.compare-tags{grid-template-columns:repeat(2,minmax(0,1fr))}.compare-tag{padding:8px 9px}.compare-tag dt{font-size:8px;margin-bottom:5px}.compare-tag dd{font-size:10px;line-height:1.5}.compare-tag dd.unknown{font-size:9px}
+@media(max-width:1050px){.filter-note{flex-wrap:wrap}.compare-selected{margin-left:auto}}
+@media(max-width:700px){.filter-actions{justify-content:flex-start;gap:12px}.apply-filter{flex:0 0 auto}.clear-filter{padding:0 4px}.filter-note{align-items:flex-start;flex-direction:column}.compare-selected{margin:0}.compare-gallery{grid-template-columns:1fr;gap:42px}.compare-photo img{height:clamp(320px,78vw,560px)}.compare-record-head strong{font-size:22px}}
+</style>
+
+<style id="annotation-refinements">
+.intro-strip{display:block;padding:84px 9vw 94px}.strip-copy{max-width:none}.strip-copy h2{font-size:clamp(22px,4vw,54px);font-weight:500;line-height:1.25;letter-spacing:-.035em;white-space:nowrap;margin:0}.hero-copy blockquote{max-width:none;font-size:clamp(18px,1.9vw,26px);line-height:1.5;letter-spacing:0;white-space:nowrap}.hero h1{font-size:clamp(78px,12vw,170px);line-height:.76;letter-spacing:-.12em;transform:none;transform-origin:left center;margin-left:0}.hero h1 span:first-child{-webkit-text-stroke:1.4px var(--paper);paint-order:stroke fill;text-shadow:none}.hero h1 .outline{-webkit-text-stroke:1.2px var(--ink);text-shadow:none}.hero-slide-link{position:absolute;inset:0;z-index:1;display:block;cursor:pointer}.hero-slide-link:focus-visible{outline:3px solid var(--lime);outline-offset:-8px}.hero-photo>.photo-tag,.hero-photo>.measure,.hero-photo>.photo-index{z-index:2}.compare-section .section-head h2,.findings-section .section-head h2{padding-top:.22em}
+@media(max-width:700px){.intro-strip{padding:60px 0 70px}.strip-copy h2{font-size:clamp(18px,5.5vw,28px);white-space:nowrap}.hero-copy blockquote{font-size:clamp(18px,5vw,22px)}.hero h1{font-size:clamp(82px,22vw,142px)}.compare-section .section-head h2,.findings-section .section-head h2{padding-top:.18em}}
+</style>
+
+<style id="compare-icons">
+.sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}.compare-tag dt{display:flex;align-items:center;margin:0 0 4px;color:var(--ink)}.compare-tag .tag-icon{display:block;width:18px;height:18px;flex:none;color:var(--ink)}.compare-height-label{display:flex;align-items:center;color:var(--ink)}.compare-height-label .tag-icon{width:20px;height:20px}.compare-tag dd{color:var(--ink);font-weight:650}.compare-tag dd.unknown{display:inline-block;padding:2px 5px;background:var(--paper);border-left:3px solid var(--lime);color:var(--ink)}
+</style>
+
+<style id="tag-tooltip">
+.compare-tag dt{position:relative;width:max-content;cursor:help;z-index:1}.compare-tag dt:hover::after,.compare-tag dt:focus::after,.compare-height-label:hover::after,.compare-height-label:focus::after{content:attr(data-label);position:absolute;left:0;bottom:calc(100% + 7px);z-index:30;padding:6px 9px;border:1px solid var(--ink);background:var(--paper);color:var(--ink);font:10px var(--sans);white-space:nowrap;box-shadow:3px 3px 0 var(--lime);pointer-events:none}.compare-tag dt:focus-visible,.compare-height-label:focus-visible{outline:2px solid var(--lime);outline-offset:2px}.compare-height-label{position:relative;cursor:help}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">本文へスキップ</a>
@@ -116,40 +167,38 @@ body{background-color:var(--paper);background-image:radial-gradient(#17171712 .7
     <div class="shell">
       <div class="hero">
         <div class="hero-copy">
-          <p class="eyebrow">WINDOW WATCH / 38 VERY STILL PEOPLE</p>
+          <p class="eyebrow">WINDOW WATCH / 50 VERY STILL PEOPLE</p>
           <h1 id="hero-title"><span>MANE</span><span class="outline">QUIN</span></h1>
-          <blockquote>「<em>身体は、何を見せているのか。</em>」</blockquote>
-          <div class="hero-foot"><a class="round-link" href="#archive" aria-label="アーカイブを見る">↓</a><p>こちらを見ているようで、見ていない。街角の住人、38枚。<br>採寸メモは空欄。視線は、満席。</p></div>
-          <div class="hero-number" aria-hidden="true">38</div>
+          <blockquote>「<em>マネキンは、何を見せているのか。</em>」</blockquote>
+          <div class="hero-foot"><a class="round-link" href="#archive" aria-label="アーカイブを見る">↓</a></div>
+          <div class="hero-number" aria-hidden="true">50</div>
         </div>
         <figure class="hero-photo">
-          <img src="images/05.jpg" alt="衣服を着たマネキンが並ぶショーウィンドウ" fetchpriority="high">
-          <span class="photo-tag">PLATE 05 / WINDOW</span><span class="measure" aria-hidden="true"><span>HEIGHT / UNKNOWN</span></span><span class="photo-index">01 — 38</span>
-          <figcaption class="hero-caption">A BODY IN THE WINDOW / IMAGE 05</figcaption>
+          <a class="hero-slide-link" id="hero-slide-link" href="#detail/05" aria-label="記録05の詳細を見る"><img class="hero-slide is-active" src="images/05.jpg" alt="衣服を着たマネキンが並ぶショーウィンドウ" fetchpriority="high"><img class="hero-slide" src="images/06.jpg" alt="" aria-hidden="true"></a>
+          <span class="photo-tag" id="hero-photo-tag">PLATE 05 / WINDOW</span><span class="measure" aria-hidden="true"><span>HEIGHT / UNKNOWN</span></span><span class="photo-index" id="hero-photo-index">01 — 50</span>
+          <figcaption class="hero-caption" id="hero-caption">A BODY IN THE WINDOW / IMAGE 05</figcaption>
         </figure>
       </div>
-      <div class="ticker" aria-hidden="true"><div class="ticker-track"><span>DO THEY LOOK BACK? <i>✳</i> HEIGHT / UNKNOWN <i>✳</i> WINDOW PEOPLE <i>✳</i> PLEASE DO NOT FEED THE MANNEQUINS <i>✳</i> 38 BODIES ON DISPLAY <i>✳</i> </span><span>DO THEY LOOK BACK? <i>✳</i> HEIGHT / UNKNOWN <i>✳</i> WINDOW PEOPLE <i>✳</i> PLEASE DO NOT FEED THE MANNEQUINS <i>✳</i> 38 BODIES ON DISPLAY <i>✳</i> </span></div></div>
-      <section class="intro-strip" aria-labelledby="question-title">
-        <div class="strip-label"><span>01 / BIG QUESTION</span>少しだけ、じろじろ見る。</div>
-        <div class="strip-copy"><h2 id="question-title">マネキンは、何を見せるための身体なのか？</h2><p>服を着るため？ ブランドの顔をするため？ それとも、通りすがりの私たちを無言で見送るため？</p><p>答えはまだ空欄。写真は38枚。気になる身体からクリックして、見比べてみてください。</p></div>
-      </section>
-      <div class="principles" aria-label="アーカイブの視点"><article class="principle"><b>BODY</b><p>身体の寸法と姿勢。数値は実測と不明を分けて記録。</p></article><article class="principle"><b>SPACE</b><p>ウィンドウや店頭の中で、身体が置かれる位置を観察。</p></article><article class="principle"><b>DISPLAY</b><p>衣服や空間との組み合わせから、見せ方を読み解く。</p></article></div>
+      <div class="ticker" aria-hidden="true"><div class="ticker-track"><span>DO THEY LOOK BACK? <i>✳</i> HEIGHT / UNKNOWN <i>✳</i> WINDOW PEOPLE <i>✳</i> PLEASE DO NOT FEED THE MANNEQUINS <i>✳</i> 50 BODIES ON DISPLAY <i>✳</i> </span><span>DO THEY LOOK BACK? <i>✳</i> HEIGHT / UNKNOWN <i>✳</i> WINDOW PEOPLE <i>✳</i> PLEASE DO NOT FEED THE MANNEQUINS <i>✳</i> 50 BODIES ON DISPLAY <i>✳</i> </span></div></div>
+      
     </div>
   </section>
 
   <section class="view archive-section" id="archive" aria-labelledby="archive-title">
     <div class="shell">
-      <div class="section-head"><span class="section-kicker">02 / COLLECTION</span><h2 id="archive-title">ARCHIVE</h2><p id="result-count">38 RECORDS</p></div>
+      <div class="section-head"><span class="section-kicker">02 / COLLECTION</span><h2 id="archive-title">ARCHIVE</h2><p id="result-count">37 RECORDS</p></div>
       <div class="filter-wrap" role="search" aria-label="記録を検索・絞り込み">
         <div class="search-box"><label for="search">KEYWORD / ID</label><input id="search" type="search" placeholder="IDや元写真番号で検索"></div>
         <div class="filter"><label for="f-place">配置場所</label><select id="f-place" data-filter="配置場所"><option value="">すべて</option></select></div>
+        <div class="filter"><label for="f-place-trait">場所の特性</label><select id="f-place-trait" data-filter="場所の特性"><option value="">すべて</option></select></div>
+        <div class="filter"><label for="f-pedestal">台座の高さ</label><select id="f-pedestal" data-filter="台座の高さ"><option value="">すべて</option></select></div>
         <div class="filter"><label for="f-pose">ポーズ</label><select id="f-pose" data-filter="ポーズ"><option value="">すべて</option></select></div>
         <div class="filter"><label for="f-impression">視覚的印象</label><select id="f-impression" data-filter="視覚的印象"><option value="">すべて</option></select></div>
         <div class="filter"><label for="f-form">マネキンの形</label><select id="f-form" data-filter="マネキンの形"><option value="">すべて</option></select></div>
         <div class="filter"><label for="f-height">身長</label><select id="f-height" data-filter="身長"><option value="">すべて</option></select></div>
-        <button class="clear-filter" type="button" id="clear-filters">RESET FILTER</button>
+        <div class="filter-actions"><button class="apply-filter" type="button" id="apply-filters">検索結果を更新 <span aria-hidden="true">↗</span></button><button class="clear-filter" type="button" id="clear-filters"><span aria-hidden="true">↺</span> 条件をリセット</button></div>
       </div>
-      <div class="filter-note"><span>複数の条件はAND検索。写真を選ぶと詳細、チェックを入れると比較に追加できます。</span><strong>配置場所 / ポーズ / 視覚的印象 / マネキンの形 / 身長</strong></div>
+      <div class="filter-note"><span>複数の条件はAND検索。カード下の「比較に追加」で記録を選べます（最大4件）。</span><strong>配置場所 / 場所の特性 / 台座の高さ / ポーズ / 視覚的印象 / マネキンの形 / 身長</strong><button class="compare-selected" id="compare-selected" type="button" disabled>選択した写真を比較 <span class="compare-count">0</span> ↗</button></div>
       <div class="archive-grid" id="archive-grid" aria-live="polite"></div>
     </div>
   </section>
@@ -174,409 +223,553 @@ body{background-color:var(--paper);background-image:radial-gradient(#17171712 .7
         <article class="question"><span class="question-num">Q. 02</span><h3>服を見せるのか、ブランドイメージを見せるのか。</h3><div class="finding-pair"><article><b>OBSERVED / 記録された事実</b><p>写真には衣服をまとった身体と、ショーウィンドウの展示空間が写っています。個々の意図やブランドの説明は未記録です。</p></article><article><b>HYPOTHESIS / 仮説</b><p>衣服だけでなく、姿勢や背景、隣り合う物の配置も、見る人にイメージを伝えている可能性があります。</p></article></div></article>
         <article class="question"><span class="question-num">Q. 03</span><h3>マネキンがいない展示は、着用場面をどう伝えるのか。</h3><div class="finding-pair"><article><b>OBSERVED / 記録された事実</b><p>マネキンの有無を写真ごとに判定した注釈は、まだ付いていません。該当する記録の選別が必要です。</p></article><article><b>HYPOTHESIS / 仮説</b><p>写真・ポスター・平置き展示など、身体を使わない見せ方も、着用場面を伝える手がかりとして比較できます。</p></article></div></article>
       </div>
-      <aside class="method-note"><h3>METHOD / DATA CARE</h3><p>写真は元画像番号順にIDを付与しています。身長は実測値が得られた場合のみMEASUREDとし、それ以外はUNKNOWNです。衣服のサイズ表記をマネキンの身体寸法として扱いません。配置場所・ポーズ・着用衣服・展示方法・視覚的印象は写真上の仮タグです。左欄のOBSERVEDは写真または記録にある事実、右欄のHYPOTHESISはそこから考えた仮説です。</p></aside>
+      <aside class="method-note"><h3>METHOD / DATA CARE</h3><p>写真は元画像番号順にIDを付与しています。身長は実測値が得られた場合のみMEASUREDとし、それ以外はUNKNOWNです。配置場所・ポーズ・展示方法・視覚的印象は写真上の仮タグです。左欄のOBSERVEDは写真または記録にある事実、右欄のHYPOTHESISはそこから考えた仮説です。</p></aside>
     </div>
   </section>
 </main>
-<footer class="footer"><div class="shell"><div class="footer-top"><div class="footer-mark">MANNEQUIN</div><p>身近なショーウィンドウの身体を記録する<br>AN OPEN, ONGOING ARCHIVE</p></div><div class="footer-bottom"><span>38 IMAGE RECORDS</span><span>BODY / SPACE / DISPLAY</span></div></div></footer>
+<footer class="footer"><div class="shell"><div class="footer-top"><div class="footer-mark">MANNEQUIN</div><p>身近なショーウィンドウの身体を記録する<br>AN OPEN, ONGOING ARCHIVE</p></div><div class="footer-bottom"><span>37 IMAGE RECORDS</span><span>BODY / SPACE / DISPLAY</span></div></div></footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
 const records=[
-  {
-    "id": "01",
-    "image": "images/01.jpg",
-    "source": "IMG_1429.HEIC",
-    "配置場所": "ショーウィンドウ",
-    "ポーズ": "直立",
-    "視覚的印象": "衣服の広告",
-    "マネキンの形": "全身頭なし腕なし足なし",
-    "身長": "156cm/158cm/165"
-  },
-  {
-    "id": "02",
-    "image": "images/02.jpg",
-    "source": "IMG_1430.HEIC",
-    "配置場所": "ショーウィンドウ",
-    "ポーズ": "直立",
-    "視覚的印象": "衣服の広告",
-    "マネキンの形": "全身頭なし腕なし足なし",
-    "身長": ""
-  },
-  {
-    "id": "03",
-    "image": "images/03.jpg",
-    "source": "IMG_1431.HEIC",
-    "配置場所": "ショーウィンドウ",
-    "ポーズ": "直立",
-    "視覚的印象": "衣服の広告",
-    "マネキンの形": "全身頭なし腕なし足なし",
-    "身長": ""
-  },
-  {
-    "id": "04",
-    "image": "images/04.jpg",
-    "source": "IMG_1446.HEIC",
-    "配置場所": "階段下",
-    "ポーズ": "直立",
-    "視覚的印象": "衣服の広告",
-    "マネキンの形": "",
-    "身長": ""
-  },
-  {
-    "id": "05",
-    "image": "images/05.jpg",
-    "source": "IMG_1456.HEIC",
-    "配置場所": "ショーウィンドウ",
-    "ポーズ": "直立",
-    "視覚的印象": "衣服の広告",
-    "マネキンの形": "",
-    "身長": ""
-  },
-  {
-    "id": "06",
-    "image": "images/06.jpg",
-    "source": "IMG_1457.HEIC",
-    "配置場所": "ショーウィンドウ",
-    "ポーズ": "直立",
-    "視覚的印象": "衣服の広告",
-    "マネキンの形": "",
-    "身長": ""
-  },
-  {
-    "id": "07",
-    "image": "images/07.jpg",
-    "source": "IMG_1458.HEIC",
-    "配置場所": "ショーウィンドウ",
-    "ポーズ": "直立",
-    "視覚的印象": "衣服の広告",
-    "マネキンの形": "",
-    "身長": ""
-  },
-  {
-    "id": "08",
-    "image": "images/08.jpg",
-    "source": "IMG_1459.HEIC",
-    "配置場所": "ショーウィンドウ",
-    "ポーズ": "直立",
-    "視覚的印象": "衣服の広告",
-    "マネキンの形": "",
-    "身長": ""
-  },
-  {
-    "id": "09",
-    "image": "images/09.jpg",
-    "source": "IMG_1460.HEIC",
-    "配置場所": "ショーウィンドウ",
-    "ポーズ": "直立",
-    "視覚的印象": "衣服の広告",
-    "マネキンの形": "",
-    "身長": ""
-  },
-  {
-    "id": "10",
-    "image": "images/10.jpg",
-    "source": "IMG_1461.HEIC",
-    "配置場所": "ショーウィンドウ",
-    "ポーズ": "直立",
-    "視覚的印象": "衣服の広告",
-    "マネキンの形": "",
-    "身長": ""
-  },
-  {
-    "id": "11",
-    "image": "images/11.jpg",
-    "source": "IMG_1462.HEIC",
-    "配置場所": "ショーウィンドウ",
-    "ポーズ": "直立",
-    "視覚的印象": "衣服の広告",
-    "マネキンの形": "",
-    "身長": ""
-  },
-  {
-    "id": "12",
-    "image": "images/12.jpg",
-    "source": "IMG_1463.HEIC",
-    "配置場所": "ショーウィンドウ",
-    "ポーズ": "直立",
-    "視覚的印象": "衣服の広告",
-    "マネキンの形": "",
-    "身長": ""
-  },
-  {
-    "id": "13",
-    "image": "images/13.jpg",
-    "source": "IMG_1464.HEIC",
-    "配置場所": "ショーウィンドウ",
-    "ポーズ": "直立",
-    "視覚的印象": "衣服の広告",
-    "マネキンの形": "",
-    "身長": ""
-  },
-  {
-    "id": "14",
-    "image": "images/14.jpg",
-    "source": "IMG_1465.HEIC",
-    "配置場所": "ショーウィンドウ",
-    "ポーズ": "直立",
-    "視覚的印象": "衣服の広告",
-    "マネキンの形": "",
-    "身長": ""
-  },
-  {
-    "id": "15",
-    "image": "images/15.jpg",
-    "source": "IMG_1466.HEIC",
-    "配置場所": "ショーウィンドウ",
-    "ポーズ": "直立",
-    "視覚的印象": "衣服の広告",
-    "マネキンの形": "",
-    "身長": ""
-  },
-  {
-    "id": "16",
-    "image": "images/16.jpg",
-    "source": "IMG_1467.HEIC",
-    "配置場所": "ショーウィンドウ",
-    "ポーズ": "直立",
-    "視覚的印象": "衣服の広告",
-    "マネキンの形": "",
-    "身長": ""
-  },
-  {
-    "id": "17",
-    "image": "images/17.jpg",
-    "source": "IMG_1468.HEIC",
-    "配置場所": "ショーウィンドウ",
-    "ポーズ": "直立",
-    "視覚的印象": "衣服の広告",
-    "マネキンの形": "",
-    "身長": ""
-  },
-  {
-    "id": "18",
-    "image": "images/18.jpg",
-    "source": "IMG_1469.HEIC",
-    "配置場所": "ショーウィンドウ",
-    "ポーズ": "直立",
-    "視覚的印象": "衣服の広告",
-    "マネキンの形": "",
-    "身長": ""
-  },
-  {
-    "id": "19",
-    "image": "images/19.jpg",
-    "source": "IMG_1470.HEIC",
-    "配置場所": "ショーウィンドウ",
-    "ポーズ": "直立",
-    "視覚的印象": "衣服の広告",
-    "マネキンの形": "",
-    "身長": ""
-  },
-  {
-    "id": "20",
-    "image": "images/20.jpg",
-    "source": "IMG_1471.HEIC",
-    "配置場所": "ショーウィンドウ",
-    "ポーズ": "直立",
-    "視覚的印象": "衣服の広告",
-    "マネキンの形": "",
-    "身長": ""
-  },
-  {
-    "id": "21",
-    "image": "images/21.jpg",
-    "source": "IMG_1472.HEIC",
-    "配置場所": "ショーウィンドウ",
-    "ポーズ": "直立",
-    "視覚的印象": "衣服の広告",
-    "マネキンの形": "",
-    "身長": ""
-  },
-  {
-    "id": "22",
-    "image": "images/22.jpg",
-    "source": "IMG_1473.HEIC",
-    "配置場所": "ショーウィンドウ",
-    "ポーズ": "直立",
-    "視覚的印象": "衣服の広告",
-    "マネキンの形": "",
-    "身長": ""
-  },
-  {
-    "id": "23",
-    "image": "images/23.jpg",
-    "source": "IMG_1474.HEIC",
-    "配置場所": "ショーウィンドウ",
-    "ポーズ": "直立",
-    "視覚的印象": "衣服の広告",
-    "マネキンの形": "",
-    "身長": ""
-  },
-  {
-    "id": "24",
-    "image": "images/24.jpg",
-    "source": "IMG_1475.HEIC",
-    "配置場所": "ショーウィンドウ",
-    "ポーズ": "直立",
-    "視覚的印象": "衣服の広告",
-    "マネキンの形": "",
-    "身長": ""
-  },
-  {
-    "id": "25",
-    "image": "images/25.jpg",
-    "source": "IMG_1476.HEIC",
-    "配置場所": "ショーウィンドウ",
-    "ポーズ": "直立",
-    "視覚的印象": "衣服の広告",
-    "マネキンの形": "",
-    "身長": ""
-  },
-  {
-    "id": "26",
-    "image": "images/26.jpg",
-    "source": "IMG_1477.HEIC",
-    "配置場所": "ショーウィンドウ",
-    "ポーズ": "直立",
-    "視覚的印象": "衣服の広告",
-    "マネキンの形": "",
-    "身長": ""
-  },
-  {
-    "id": "27",
-    "image": "images/27.jpg",
-    "source": "IMG_1478.HEIC",
-    "配置場所": "ショーウィンドウ",
-    "ポーズ": "直立",
-    "視覚的印象": "衣服の広告",
-    "マネキンの形": "",
-    "身長": ""
-  },
-  {
-    "id": "28",
-    "image": "images/28.jpg",
-    "source": "IMG_1479.HEIC",
-    "配置場所": "ショーウィンドウ",
-    "ポーズ": "直立",
-    "視覚的印象": "衣服の広告",
-    "マネキンの形": "",
-    "身長": ""
-  },
-  {
-    "id": "29",
-    "image": "images/29.jpg",
-    "source": "IMG_1480.HEIC",
-    "配置場所": "ショーウィンドウ",
-    "ポーズ": "直立",
-    "視覚的印象": "衣服の広告",
-    "マネキンの形": "",
-    "身長": ""
-  },
-  {
-    "id": "30",
-    "image": "images/30.jpg",
-    "source": "IMG_1481.HEIC",
-    "配置場所": "ショーウィンドウ",
-    "ポーズ": "直立",
-    "視覚的印象": "衣服の広告",
-    "マネキンの形": "",
-    "身長": ""
-  },
-  {
-    "id": "31",
-    "image": "images/31.jpg",
-    "source": "IMG_1482.HEIC",
-    "配置場所": "ショーウィンドウ",
-    "ポーズ": "直立",
-    "視覚的印象": "衣服の広告",
-    "マネキンの形": "",
-    "身長": ""
-  },
-  {
-    "id": "32",
-    "image": "images/32.jpg",
-    "source": "IMG_1483.HEIC",
-    "配置場所": "ショーウィンドウ",
-    "ポーズ": "直立",
-    "視覚的印象": "衣服の広告",
-    "マネキンの形": "",
-    "身長": ""
-  },
-  {
-    "id": "33",
-    "image": "images/33.jpg",
-    "source": "IMG_1484.HEIC",
-    "配置場所": "ショーウィンドウ",
-    "ポーズ": "直立",
-    "視覚的印象": "衣服の広告",
-    "マネキンの形": "",
-    "身長": ""
-  },
-  {
-    "id": "34",
-    "image": "images/34.jpg",
-    "source": "IMG_1485.HEIC",
-    "配置場所": "ショーウィンドウ",
-    "ポーズ": "直立",
-    "視覚的印象": "衣服の広告",
-    "マネキンの形": "",
-    "身長": ""
-  },
-  {
-    "id": "35",
-    "image": "images/35.jpg",
-    "source": "IMG_1486.HEIC",
-    "配置場所": "ショーウィンドウ",
-    "ポーズ": "直立",
-    "視覚的印象": "衣服の広告",
-    "マネキンの形": "",
-    "身長": ""
-  },
-  {
-    "id": "36",
-    "image": "images/36.jpg",
-    "source": "IMG_1487.HEIC",
-    "配置場所": "ショーウィンドウ",
-    "ポーズ": "直立",
-    "視覚的印象": "衣服の広告",
-    "マネキンの形": "",
-    "身長": ""
-  },
-  {
-    "id": "37",
-    "image": "images/37.jpg",
-    "source": "IMG_1488.HEIC",
-    "配置場所": "ショーウィンドウ",
-    "ポーズ": "直立",
-    "視覚的印象": "衣服の広告",
-    "マネキンの形": "",
-    "身長": ""
-  },
-  {
-    "id": "38",
-    "image": "images/38.jpg",
-    "source": "IMG_1489.HEIC",
-    "配置場所": "ショーウィンドウ",
-    "ポーズ": "直立",
-    "視覚的印象": "衣服の広告",
-    "マネキンの形": "",
-    "身長": ""
-  }
-];
+    {
+      "id": "01",
+      "image": "images/01.jpg",
+      "source": "IMG_1429.HEIC",
+      "配置場所": "ショーウィンドウ",
+      "場所の特性": "スーパー",
+      "台座の高さ": "48cm",
+      "ポーズ": "直立",
+      "視覚的印象": "衣服の広告",
+      "マネキンの形": "全身頭なし腕なし足なし",
+      "身長": "156cm / 158cm / 165",
+      "着用衣服": "未記入",
+      "展示方法": "未記入"
+    },
+    {
+      "id": "02",
+      "image": "images/02.jpg",
+      "source": "IMG_1430.HEIC",
+      "配置場所": "ショーウィンドウ",
+      "場所の特性": "スーパー",
+      "台座の高さ": "48cm",
+      "ポーズ": "直立",
+      "視覚的印象": "衣服の広告",
+      "マネキンの形": "全身頭なし腕なし足なし",
+      "身長": "158cm / 165cm",
+      "着用衣服": "未記入",
+      "展示方法": "未記入"
+    },
+    {
+      "id": "03",
+      "image": "images/03.jpg",
+      "source": "IMG_1431.HEIC",
+      "配置場所": "ショーウィンドウ",
+      "場所の特性": "スーパー",
+      "台座の高さ": "48cm",
+      "ポーズ": "直立",
+      "視覚的印象": "衣服の広告",
+      "マネキンの形": "全身頭なし腕なし足なし",
+      "身長": "156cm",
+      "着用衣服": "未記入",
+      "展示方法": "未記入"
+    },
+    {
+      "id": "04",
+      "image": "images/04.jpg",
+      "source": "IMG_1446.HEIC",
+      "配置場所": "階段下",
+      "場所の特性": "商店街",
+      "台座の高さ": "なし",
+      "ポーズ": "直立",
+      "視覚的印象": "衣服の広告",
+      "マネキンの形": "全身頭なし腕なし足なし",
+      "身長": "158cm",
+      "着用衣服": "未記入",
+      "展示方法": "未記入"
+    },
+    {
+      "id": "05",
+      "image": "images/05.jpg",
+      "source": "IMG_1456.HEIC",
+      "配置場所": "ショーウィンドウ",
+      "場所の特性": "複合商業施設",
+      "台座の高さ": "未記入",
+      "ポーズ": "佇む/着座",
+      "視覚的印象": "店舗空間デザイン",
+      "マネキンの形": "全身頭あり腕あり足あり",
+      "身長": "未記入",
+      "着用衣服": "未記入",
+      "展示方法": "未記入"
+    },
+    {
+      "id": "06",
+      "image": "images/06.jpg",
+      "source": "IMG_1457.HEIC",
+      "配置場所": "ショーウィンドウ",
+      "場所の特性": "複合商業施設",
+      "台座の高さ": "70cm",
+      "ポーズ": "佇む",
+      "視覚的印象": "衣服着用場面イメージ",
+      "マネキンの形": "全身頭あり腕あり足あり",
+      "身長": "187cm",
+      "着用衣服": "未記入",
+      "展示方法": "未記入"
+    },
+    {
+      "id": "07",
+      "image": "images/07.jpg",
+      "source": "IMG_1458.HEIC",
+      "配置場所": "ショーウィンドウ",
+      "場所の特性": "複合商業施設",
+      "台座の高さ": "70cm",
+      "ポーズ": "佇む",
+      "視覚的印象": "ブランドイメージ",
+      "マネキンの形": "半身頭あり腕",
+      "身長": "未記入",
+      "着用衣服": "未記入",
+      "展示方法": "未記入"
+    },
+    {
+      "id": "08",
+      "image": "images/08.jpg",
+      "source": "IMG_1459.HEIC",
+      "配置場所": "ショーウィンドウ",
+      "場所の特性": "商店街",
+      "台座の高さ": "40cm（浮き）",
+      "ポーズ": "佇む",
+      "視覚的印象": "衣服着用人物イメージ",
+      "マネキンの形": "写真",
+      "身長": "170cm",
+      "着用衣服": "未記入",
+      "展示方法": "未記入"
+    },
+    {
+      "id": "09",
+      "image": "images/09.jpg",
+      "source": "IMG_1460.HEIC",
+      "配置場所": "ショーウィンドウ",
+      "場所の特性": "商店街",
+      "台座の高さ": "未記入",
+      "ポーズ": "佇む",
+      "視覚的印象": "ブランドイメージ",
+      "マネキンの形": "写真",
+      "身長": "未記入",
+      "着用衣服": "未記入",
+      "展示方法": "未記入"
+    },
+    {
+      "id": "10",
+      "image": "images/10.jpg",
+      "source": "IMG_1461.HEIC",
+      "配置場所": "店頭",
+      "場所の特性": "駅改札口",
+      "台座の高さ": "なし",
+      "ポーズ": "直立",
+      "視覚的印象": "衣服の広告",
+      "マネキンの形": "全身頭あり腕あり足あり",
+      "身長": "190cm",
+      "着用衣服": "未記入",
+      "展示方法": "未記入"
+    },
+    {
+      "id": "11",
+      "image": "images/11.jpg",
+      "source": "IMG_1462.HEIC",
+      "配置場所": "ショーウィンドウ",
+      "場所の特性": "ファッション商業施設",
+      "台座の高さ": "なし",
+      "ポーズ": "直立",
+      "視覚的印象": "衣服の広告",
+      "マネキンの形": "全身頭あり腕あり足あり",
+      "身長": "190cm",
+      "着用衣服": "未記入",
+      "展示方法": "未記入"
+    },
+    {
+      "id": "12",
+      "image": "images/12.jpg",
+      "source": "IMG_1463.HEIC",
+      "配置場所": "ショーウィンドウ",
+      "場所の特性": "ファッション商業施設",
+      "台座の高さ": "なし",
+      "ポーズ": "直立",
+      "視覚的印象": "衣服の広告",
+      "マネキンの形": "全身頭あり腕あり足あり",
+      "身長": "190cm",
+      "着用衣服": "未記入",
+      "展示方法": "未記入"
+    },
+    {
+      "id": "13",
+      "image": "images/13.jpg",
+      "source": "IMG_1464.HEIC",
+      "配置場所": "ショーウィンドウ",
+      "場所の特性": "ファッション商業施設",
+      "台座の高さ": "20cm",
+      "ポーズ": "直立",
+      "視覚的印象": "衣服の広告",
+      "マネキンの形": "全身頭なし腕あり足なし",
+      "身長": "180cm",
+      "着用衣服": "未記入",
+      "展示方法": "未記入"
+    },
+    {
+      "id": "14",
+      "image": "images/14.jpg",
+      "source": "IMG_1465.HEIC",
+      "配置場所": "ショーウィンドウ",
+      "場所の特性": "ファッション商業施設",
+      "台座の高さ": "15cm",
+      "ポーズ": "直立",
+      "視覚的印象": "衣服の広告",
+      "マネキンの形": "全身頭なし腕あり足なし",
+      "身長": "165cm",
+      "着用衣服": "未記入",
+      "展示方法": "未記入"
+    },
+    {
+      "id": "15",
+      "image": "images/15.jpg",
+      "source": "IMG_1466.HEIC",
+      "配置場所": "ショーウィンドウ",
+      "場所の特性": "ファッション商業施設",
+      "台座の高さ": "なし",
+      "ポーズ": "直立",
+      "視覚的印象": "衣服の広告",
+      "マネキンの形": "全身頭なし腕あり足なし",
+      "身長": "190cm",
+      "着用衣服": "未記入",
+      "展示方法": "未記入"
+    },
+    {
+      "id": "16",
+      "image": "images/16.jpg",
+      "source": "IMG_1467.HEIC",
+      "配置場所": "ショーウィンドウ",
+      "場所の特性": "ファッション商業施設",
+      "台座の高さ": "なし",
+      "ポーズ": "直立",
+      "視覚的印象": "ブランドイメージ",
+      "マネキンの形": "全身頭なし腕あり足なし",
+      "身長": "190cm",
+      "着用衣服": "未記入",
+      "展示方法": "未記入"
+    },
+    {
+      "id": "17",
+      "image": "images/17.jpg",
+      "source": "IMG_1468.HEIC",
+      "配置場所": "ショーウィンドウ",
+      "場所の特性": "ファッション商業施設",
+      "台座の高さ": "なし",
+      "ポーズ": "直立",
+      "視覚的印象": "衣服の広告",
+      "マネキンの形": "全身頭なし腕なし足なし",
+      "身長": "182cm",
+      "着用衣服": "未記入",
+      "展示方法": "未記入"
+    },
+    {
+      "id": "18",
+      "image": "images/18.jpg",
+      "source": "IMG_1469.HEIC",
+      "配置場所": "ショーウィンドウ",
+      "場所の特性": "ファッション商業施設",
+      "台座の高さ": "なし",
+      "ポーズ": "直立",
+      "視覚的印象": "衣服着用場面イメージ",
+      "マネキンの形": "全身頭なし腕なし足なし",
+      "身長": "182cm",
+      "着用衣服": "未記入",
+      "展示方法": "未記入"
+    },
+    {
+      "id": "19",
+      "image": "images/19.jpg",
+      "source": "IMG_1470.HEIC",
+      "配置場所": "ショーウィンドウ",
+      "場所の特性": "ファッション商業施設",
+      "台座の高さ": "15cm",
+      "ポーズ": "直立",
+      "視覚的印象": "ブランドイメージ",
+      "マネキンの形": "全身頭あり腕あり足あり",
+      "身長": "180cm",
+      "着用衣服": "未記入",
+      "展示方法": "未記入"
+    },
+    {
+      "id": "20",
+      "image": "images/20.jpg",
+      "source": "IMG_1471.HEIC",
+      "配置場所": "ショーウィンドウ",
+      "場所の特性": "ファッション商業施設",
+      "台座の高さ": "15cm",
+      "ポーズ": "直立",
+      "視覚的印象": "衣服の広告",
+      "マネキンの形": "全身頭なし腕なし足なし",
+      "身長": "170cm",
+      "着用衣服": "未記入",
+      "展示方法": "未記入"
+    },
+    {
+      "id": "21",
+      "image": "images/21.jpg",
+      "source": "IMG_1472.HEIC",
+      "配置場所": "ショーウィンドウ",
+      "場所の特性": "ファッション商業施設",
+      "台座の高さ": "30cm",
+      "ポーズ": "直立",
+      "視覚的印象": "衣服の広告",
+      "マネキンの形": "全身頭なし腕なし足なし",
+      "身長": "180cm",
+      "着用衣服": "未記入",
+      "展示方法": "未記入"
+    },
+    {
+      "id": "22",
+      "image": "images/22.jpg",
+      "source": "IMG_1473.HEIC",
+      "配置場所": "ショーウィンドウ",
+      "場所の特性": "ファッション商業施設",
+      "台座の高さ": "30cm",
+      "ポーズ": "直立",
+      "視覚的印象": "衣服の広告",
+      "マネキンの形": "全身頭なし腕なし足なし",
+      "身長": "180cm",
+      "着用衣服": "未記入",
+      "展示方法": "未記入"
+    },
+    {
+      "id": "23",
+      "image": "images/23.jpg",
+      "source": "IMG_1474.HEIC",
+      "配置場所": "ショーウィンドウ",
+      "場所の特性": "ファッション商業施設",
+      "台座の高さ": "30cm",
+      "ポーズ": "直立",
+      "視覚的印象": "衣服の広告",
+      "マネキンの形": "全身頭なし腕なし足なし",
+      "身長": "180cm",
+      "着用衣服": "未記入",
+      "展示方法": "未記入"
+    },
+    {
+      "id": "24",
+      "image": "images/24.jpg",
+      "source": "IMG_1475.HEIC",
+      "配置場所": "ショーウィンドウ",
+      "場所の特性": "ファッション商業施設",
+      "台座の高さ": "30cm",
+      "ポーズ": "直立",
+      "視覚的印象": "衣服の広告",
+      "マネキンの形": "全身頭なし腕なし足なし",
+      "身長": "180cm",
+      "着用衣服": "未記入",
+      "展示方法": "未記入"
+    },
+    {
+      "id": "25",
+      "image": "images/25.jpg",
+      "source": "IMG_1476.HEIC",
+      "配置場所": "ショーウィンドウ",
+      "場所の特性": "ファッション商業施設",
+      "台座の高さ": "30cm",
+      "ポーズ": "直立",
+      "視覚的印象": "衣服の広告",
+      "マネキンの形": "全身頭なし腕なし足なし",
+      "身長": "170cm",
+      "着用衣服": "未記入",
+      "展示方法": "未記入"
+    },
+    {
+      "id": "26",
+      "image": "images/26.jpg",
+      "source": "IMG_1477.HEIC",
+      "配置場所": "ショーウィンドウ",
+      "場所の特性": "ファッション商業施設",
+      "台座の高さ": "40cm",
+      "ポーズ": "佇む/着座",
+      "視覚的印象": "衣服の広告",
+      "マネキンの形": "全身頭あり腕あり足あり",
+      "身長": "170cm/150cm（座高）",
+      "着用衣服": "未記入",
+      "展示方法": "未記入"
+    },
+    {
+      "id": "27",
+      "image": "images/27.jpg",
+      "source": "IMG_1478.HEIC",
+      "配置場所": "ショーウィンドウ",
+      "場所の特性": "ファッション商業施設",
+      "台座の高さ": "40cm",
+      "ポーズ": "佇む/着座",
+      "視覚的印象": "衣服の広告",
+      "マネキンの形": "全身頭あり腕あり足あり",
+      "身長": "170cm/150cm（座高）",
+      "着用衣服": "未記入",
+      "展示方法": "未記入"
+    },
+    {
+      "id": "28",
+      "image": "images/28.jpg",
+      "source": "IMG_1479.HEIC",
+      "配置場所": "ショーウィンドウ",
+      "場所の特性": "ファッション商業施設",
+      "台座の高さ": "40cm",
+      "ポーズ": "着座",
+      "視覚的印象": "衣服の広告",
+      "マネキンの形": "全身頭あり腕あり足あり",
+      "身長": "150cm（座高）",
+      "着用衣服": "未記入",
+      "展示方法": "未記入"
+    },
+    {
+      "id": "29",
+      "image": "images/29.jpg",
+      "source": "IMG_1480.HEIC",
+      "配置場所": "ショーウィンドウ",
+      "場所の特性": "ファッション商業施設",
+      "台座の高さ": "40cm",
+      "ポーズ": "佇む",
+      "視覚的印象": "衣服の広告",
+      "マネキンの形": "全身頭あり腕あり足あり",
+      "身長": "170cm",
+      "着用衣服": "未記入",
+      "展示方法": "未記入"
+    },
+    {
+      "id": "30",
+      "image": "images/30.jpg",
+      "source": "IMG_1481.HEIC",
+      "配置場所": "ショーウィンドウ",
+      "場所の特性": "ファッション商業施設",
+      "台座の高さ": "40cm",
+      "ポーズ": "佇む",
+      "視覚的印象": "衣服の広告",
+      "マネキンの形": "全身頭あり腕あり足あり",
+      "身長": "184cm",
+      "着用衣服": "未記入",
+      "展示方法": "未記入"
+    },
+    {
+      "id": "31",
+      "image": "images/31.jpg",
+      "source": "IMG_1482.HEIC",
+      "配置場所": "ショーウィンドウ",
+      "場所の特性": "ファッション商業施設",
+      "台座の高さ": "40cm",
+      "ポーズ": "佇む",
+      "視覚的印象": "衣服の広告",
+      "マネキンの形": "全身頭あり腕あり足あり",
+      "身長": "184cm",
+      "着用衣服": "未記入",
+      "展示方法": "未記入"
+    },
+    {
+      "id": "32",
+      "image": "images/32.jpg",
+      "source": "IMG_1483.HEIC",
+      "配置場所": "ショーウィンドウ",
+      "場所の特性": "ファッション商業施設",
+      "台座の高さ": "35cm",
+      "ポーズ": "佇む",
+      "視覚的印象": "衣服の広告",
+      "マネキンの形": "全身頭あり腕あり足あり",
+      "身長": "190cm",
+      "着用衣服": "未記入",
+      "展示方法": "未記入"
+    },
+    {
+      "id": "33",
+      "image": "images/33.jpg",
+      "source": "IMG_1484.HEIC",
+      "配置場所": "ショーウィンドウ",
+      "場所の特性": "ファッション商業施設",
+      "台座の高さ": "35cm",
+      "ポーズ": "佇む",
+      "視覚的印象": "衣服の広告",
+      "マネキンの形": "全身頭あり腕あり足あり",
+      "身長": "190cm",
+      "着用衣服": "未記入",
+      "展示方法": "未記入"
+    },
+    {
+      "id": "34",
+      "image": "images/34.jpg",
+      "source": "IMG_1485.HEIC",
+      "配置場所": "ショーウィンドウ",
+      "場所の特性": "ファッション商業施設",
+      "台座の高さ": "30cm",
+      "ポーズ": "直立",
+      "視覚的印象": "衣服の広告",
+      "マネキンの形": "全身頭あり腕あり足あり",
+      "身長": "178cm",
+      "着用衣服": "未記入",
+      "展示方法": "未記入"
+    },
+    {
+      "id": "35",
+      "image": "images/35.jpg",
+      "source": "IMG_1486.HEIC",
+      "配置場所": "ショーウィンドウ",
+      "場所の特性": "ファッション商業施設",
+      "台座の高さ": "30cm",
+      "ポーズ": "直立",
+      "視覚的印象": "衣服の広告",
+      "マネキンの形": "全身頭あり腕あり足あり",
+      "身長": "178cm",
+      "着用衣服": "未記入",
+      "展示方法": "未記入"
+    },
+    {
+      "id": "36",
+      "image": "images/36.jpg",
+      "source": "IMG_1487.HEIC",
+      "配置場所": "ショーウィンドウ",
+      "場所の特性": "ファッション商業施設",
+      "台座の高さ": "30cm",
+      "ポーズ": "直立",
+      "視覚的印象": "衣服の広告",
+      "マネキンの形": "全身頭なし腕なし足なし",
+      "身長": "180cm",
+      "着用衣服": "未記入",
+      "展示方法": "未記入"
+    },
+    {
+      "id": "37",
+      "image": "images/37.jpg",
+      "source": "IMG_1488.HEIC",
+      "配置場所": "ショーウィンドウ",
+      "場所の特性": "ファッション商業施設",
+      "台座の高さ": "30cm",
+      "ポーズ": "直立",
+      "視覚的印象": "衣服の広告",
+      "マネキンの形": "全身頭なし腕なし足なし",
+      "身長": "180cm",
+      "着用衣服": "未記入",
+      "展示方法": "未記入"
+    }
+  ]
 const selected=new Set();let toastTimer;
 const grid=document.getElementById("archive-grid");
-function cardMarkup(item){const fields=["配置場所","ポーズ","視覚的印象","マネキンの形","身長"];return `<article class="specimen" data-id="${item.id}"><a class="specimen-link" href="#detail/${item.id}" aria-label="記録 ${item.id} の詳細を見る"><div class="specimen-image"><img src="${item.image}" alt="ショーウィンドウの写真記録 ${item.id}" loading="lazy" decoding="async"><span class="specimen-id">${item.id}</span><span class="specimen-open" aria-hidden="true">↗</span></div><div class="specimen-info"><h3>MANNEQUIN / ${item.id}</h3><span class="specimen-place">${item["配置場所"]}</span></div></a><div class="specimen-data">${fields.map(key=>`<span>${key} · ${item[key]}</span>`).join("")}</div><label class="select-compare"><input type="checkbox" data-select="${item.id}" aria-label="${item.id}を比較に追加">比較に追加</label></article>`}
+function cardMarkup(item){const fields=["配置場所","場所の特性","台座の高さ","ポーズ","視覚的印象","マネキンの形","身長"];return `<article class="specimen" data-id="${item.id}"><a class="specimen-link" href="#detail/${item.id}" aria-label="記録 ${item.id} の詳細を見る"><div class="specimen-image"><img src="${item.image}" alt="ショーウィンドウの写真記録 ${item.id}" loading="lazy" decoding="async"><span class="specimen-id">${item.id}</span><span class="specimen-open" aria-hidden="true">↗</span></div><div class="specimen-info"><h3>MANNEQUIN / ${item.id}</h3><span class="specimen-place">${item["配置場所"]}</span></div></a><div class="specimen-data">${fields.map(key=>`<span>${key} · ${item[key]}</span>`).join("")}</div><label class="select-compare"><input type="checkbox" data-select="${item.id}" aria-label="${item.id}を比較に追加">比較に追加</label></article>`}
 grid.innerHTML=records.map(cardMarkup).join("");
-function setupOptions(){document.querySelectorAll("[data-filter]").forEach(select=>{const key=select.dataset.filter;const values=[...new Set(records.map(r=>r[key]).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"ja"));values.forEach(v=>select.insertAdjacentHTML("beforeend",`<option value="${v}">${v}</option>`))})}setupOptions();
-function filteredRecords(){const q=document.getElementById("search").value.trim().toLowerCase();const filters={};document.querySelectorAll("[data-filter]").forEach(el=>filters[el.dataset.filter]=el.value);return records.filter(r=>(!q||[r.id,r.source,...["配置場所","ポーズ","視覚的印象","マネキンの形","身長"].map(key=>r[key])].join(" ").toLowerCase().includes(q))&&Object.entries(filters).every(([key,value])=>!value||r[key]===value))}
+function setupHeroSlideshow(){const slides=[...document.querySelectorAll(".hero-slide")];if(slides.length<2||window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;let current=records.findIndex(r=>r.id==="05");let active=0;function advance(){current=(current+1)%records.length;const item=records[current];const incoming=1-active;const img=slides[incoming];let done=false;const reveal=()=>{if(done)return;done=true;img.classList.add("is-active");slides[active].classList.remove("is-active");slides[active].setAttribute("aria-hidden","true");img.removeAttribute("aria-hidden");img.alt="ショーウィンドウの写真記録 "+item.id;const link=document.getElementById("hero-slide-link");link.href="#detail/"+item.id;link.setAttribute("aria-label","記録"+item.id+"の詳細を見る");active=incoming;document.getElementById("hero-photo-tag").textContent="PLATE "+item.id+" / ARCHIVE";document.getElementById("hero-caption").textContent="A BODY IN THE WINDOW / IMAGE "+item.id};img.onload=reveal;img.src=item.image;if(img.complete&&img.naturalWidth)reveal()}setInterval(advance,5200)}setupHeroSlideshow();
+function tagValues(value,key){if(!value)return[];return String(value).split(/[\/／、,，;；]+/).map(part=>part.trim()).filter(Boolean).map(part=>{if(key==="身長"){const match=part.match(/^(\d+(?:\.\d+)?)\s*(?:cm)?$/i);if(match)return match[1]+"cm"}return part})}
+function setupOptions(){document.querySelectorAll("[data-filter]").forEach(select=>{const key=select.dataset.filter;const values=[...new Set(records.flatMap(r=>tagValues(r[key],key)))].sort((a,b)=>a.localeCompare(b,"ja"));values.forEach(v=>select.insertAdjacentHTML("beforeend",`<option value="${v}">${v}</option>`))})}setupOptions();
+function tagMatches(record,key,term){const target=String(term).trim().toLowerCase();return tagValues(record[key],key).some(value=>value.toLowerCase().includes(target))}
+function filteredRecords(){const q=document.getElementById("search").value.trim().toLowerCase();const filters={};document.querySelectorAll("[data-filter]").forEach(el=>filters[el.dataset.filter]=el.value);const keys=["配置場所","場所の特性","台座の高さ","ポーズ","視覚的印象","マネキンの形","身長"];return records.filter(r=>{const searchable=[r.id,r.source,...keys.flatMap(key=>tagValues(r[key],key))].join(" ").toLowerCase();return(!q||searchable.includes(q))&&Object.entries(filters).every(([key,value])=>!value||tagMatches(r,key,value))})}
 function updateFilters(){const matches=new Set(filteredRecords().map(r=>r.id));grid.querySelectorAll(".specimen").forEach(el=>el.hidden=!matches.has(el.dataset.id));document.getElementById("result-count").textContent=`${matches.size} / ${records.length} RECORDS`}
-document.getElementById("search").addEventListener("input",updateFilters);document.querySelectorAll("[data-filter]").forEach(el=>el.addEventListener("change",updateFilters));document.getElementById("clear-filters").addEventListener("click",()=>{document.getElementById("search").value="";document.querySelectorAll("[data-filter]").forEach(el=>el.value="");updateFilters()});
+document.getElementById("search").addEventListener("input",updateFilters);document.querySelectorAll("[data-filter]").forEach(el=>el.addEventListener("change",updateFilters));document.getElementById("apply-filters").addEventListener("click",()=>{updateFilters();showToast(filteredRecords().length+"件の記録を表示しています")});document.getElementById("clear-filters").addEventListener("click",()=>{document.getElementById("search").value="";document.querySelectorAll("[data-filter]").forEach(el=>el.value="");updateFilters();showToast("検索条件をリセットしました")});
 function showToast(message){const el=document.getElementById("toast");el.textContent=message;el.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove("show"),2200)}
 function updateSelection(){const count=selected.size;document.querySelectorAll(".compare-count").forEach(el=>el.textContent=count);document.getElementById("compare-heading-count").textContent=`${count} SELECTED`;document.querySelectorAll("[data-select]").forEach(input=>{input.checked=selected.has(input.dataset.select);input.disabled=count>=4&&!input.checked});renderComparison()}
 grid.addEventListener("change",e=>{const input=e.target.closest("[data-select]");if(!input)return;if(input.checked){if(selected.size>=4){input.checked=false;showToast("比較は4件まで選べます");return}selected.add(input.dataset.select)}else selected.delete(input.dataset.select);updateSelection()});
-function renderComparison(){const root=document.getElementById("comparison-content");const items=records.filter(r=>selected.has(r.id));if(!items.length){root.innerHTML='<div class="compare-empty">比較する写真をアーカイブから選んでください。<br><br><a href="#archive">写真を選ぶ　↗</a></div>';return}const fields=["配置場所","ポーズ","視覚的印象","マネキンの形","身長"];root.innerHTML=`<div class="compare-table-wrap"><table class="compare-table"><thead><tr><th>項目</th>${items.map(r=>`<th><img class="compare-thumb" src="${r.image}" alt="記録 ${r.id}"><span>MANNEQUIN / ${r.id}</span><br><button type="button" data-remove="${r.id}" style="margin-top:8px;border:0;background:transparent;text-decoration:underline;font:9px var(--mono)">選択を解除</button></th>`).join("")}</tr></thead><tbody>${fields.map(key=>`<tr><th>${key}</th>${items.map(r=>`<td>${r[key]}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`}
+grid.addEventListener("change",()=>{const button=document.getElementById("compare-selected");if(button)button.disabled=selected.size===0});document.getElementById("compare-selected").addEventListener("click",()=>{if(!selected.size)return;history.pushState({},"","#comparison");route()});
+function comparisonValue(record,key){const value=record[key];if(key==="身長"||key==="台座の高さ")return value&&value!=="未記入"?value:"UNKNOWN";if(key==="着用衣服"||key==="展示方法")return value||"UNKNOWN";return value||"未記入"}
+function fieldIcon(key){const icons={"配置場所":"<path d=\"M12 21s7-5.2 7-11a7 7 0 1 0-14 0c0 5.8 7 11 7 11Z\"/><circle cx=\"12\" cy=\"10\" r=\"2.3\"/>","場所の特性":"<path d=\"M4 21V5l8-2 8 2v16M8 8h2m4 0h2M8 12h2m4 0h2M8 16h2m4 0h2\"/>","台座の高さ":"<path d=\"M8 3v18m0-15h9m-9 6h6m-6 6h9m-9 3h6\"/><path d=\"m6 5 2-2 2 2m-4 14 2 2 2-2\"/>","ポーズ":"<circle cx=\"12\" cy=\"4.5\" r=\"2.2\"/><path d=\"M12 7v7m0-4-5 3m5-3 5 2m-5 2-4 7m4-7 4 7\"/>","着用衣服":"<path d=\"m8 4-4 3 2 4 2-1v10h8V10l2 1 2-4-4-3-2 2h-4L8 4Z\"/>","展示方法":"<path d=\"M3 4h18v14H3zM12 18v3m-5 0h10\"/>","視覚的印象":"<path d=\"M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6S2 12 2 12Z\"/><circle cx=\"12\" cy=\"12\" r=\"2.5\"/>","マネキンの形":"<circle cx=\"12\" cy=\"4.5\" r=\"2.4\"/><path d=\"M8.5 9h7l1 7h-9l1-7Zm-.5 7-1 5m9-5 1 5\"/>","身長":"<path d=\"M8 3v18m0-15h8m-8 5h5m-5 5h8m-8 5h5\"/><path d=\"m6 5 2-2 2 2m-4 14 2 2 2-2\"/>"};return '<svg class="tag-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" title="'+key+'">'+(icons[key]||"")+'</svg>'}
+function renderComparison(){const root=document.getElementById("comparison-content");const items=records.filter(r=>selected.has(r.id));if(!items.length){root.innerHTML='<div class="compare-empty">比較する写真をアーカイブから選んでください。<br><br><a href="#archive">写真を選ぶ　↗</a></div>';return}const fields=["配置場所","場所の特性","台座の高さ","ポーズ","着用衣服","展示方法","視覚的印象","マネキンの形"];root.innerHTML=`<div class="compare-gallery">${items.map(r=>{const height=comparisonValue(r,"身長");return `<article class="compare-record"><header class="compare-record-head"><strong>MANNEQUIN / ${r.id}</strong><button type="button" class="remove-compare" data-remove="${r.id}">選択を解除</button></header><div class="compare-card-layout"><figure class="compare-photo"><img src="${r.image}" alt="記録 ${r.id} の写真"><figcaption>IMAGE / ${r.id}</figcaption></figure><div class="compare-record-data"><div class="compare-height"><span class="compare-height-label" aria-label="身長 / HEIGHT" data-label="身長 / HEIGHT" tabindex="0">${fieldIcon("身長")}<span class="sr-only">身長 / HEIGHT</span></span><strong class="compare-height-value ${height==="UNKNOWN"?"unknown":""}">${height}</strong></div><dl class="compare-tags">${fields.map(key=>{const value=comparisonValue(r,key);return `<div class="compare-tag ${key==="配置場所"||key==="着用衣服"?"compare-tag-wide":""}"><dt data-label="${key}" tabindex="0"><span class="sr-only">${key}</span>${fieldIcon(key)}</dt><dd class="${value==="UNKNOWN"?"unknown":""}">${value}</dd></div>`}).join("")}</dl></div></div></article>`}).join("")}</div>`}
 document.getElementById("comparison-content").addEventListener("click",e=>{const b=e.target.closest("[data-remove]");if(!b)return;selected.delete(b.dataset.remove);updateSelection()});document.getElementById("clear-compare").addEventListener("click",()=>{selected.clear();updateSelection()});
-function detailMarkup(r){const fields=["配置場所","ポーズ","視覚的印象","マネキンの形","身長"];return `<div class="detail-topline"><span>${r.source}</span></div><div class="detail-title"><span class="huge-id" aria-hidden="true">${r.id}</span><h2 id="detail-heading">MANNEQUIN / ${r.id}</h2></div><div class="detail-layout"><figure class="detail-photo"><img src="${r.image}" alt="記録 ${r.id} のショーウィンドウ写真"></figure><div class="record-stack">${fields.map(key=>`<section class="record-group"><h3>${key}</h3><div class="record-fields"><div class="record-field"><p>${r[key]}</p></div></div></section>`).join("")}</div></div>`}
+function detailMarkup(r){const fields=["配置場所","場所の特性","台座の高さ","ポーズ","視覚的印象","マネキンの形","身長"];return `<div class="detail-topline"><span>${r.source}</span></div><div class="detail-title"><span class="huge-id" aria-hidden="true">${r.id}</span><h2 id="detail-heading">MANNEQUIN / ${r.id}</h2></div><div class="detail-layout"><figure class="detail-photo"><img src="${r.image}" alt="記録 ${r.id} のショーウィンドウ写真"></figure><div class="record-stack">${fields.map(key=>`<section class="record-group"><h3>${key}</h3><div class="record-fields"><div class="record-field"><p>${r[key]}</p></div></div></section>`).join("")}</div></div>`}
 function renderDetail(id){const r=records.find(item=>item.id===id);if(!r)return false;document.getElementById("detail-content").innerHTML=detailMarkup(r);return true}
 function route(){const hash=location.hash;if(hash.startsWith("#detail/")){const id=hash.slice(8);if(renderDetail(id)){document.querySelectorAll(".view").forEach(v=>v.hidden=v.id!=="detail");document.querySelectorAll("[data-nav]").forEach(a=>a.removeAttribute("aria-current"));document.getElementById("detail").scrollIntoView({behavior:"smooth",block:"start"});return}}document.querySelectorAll(".view").forEach(v=>v.hidden=false);document.querySelectorAll("[data-nav]").forEach(a=>{if(a.getAttribute("href")===hash)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});if(hash&&document.getElementById(hash.slice(1)))requestAnimationFrame(()=>document.getElementById(hash.slice(1)).scrollIntoView({behavior:"smooth",block:"start"}))}
 grid.addEventListener("click",e=>{const a=e.target.closest(".specimen-link");if(!a)return;e.preventDefault();history.pushState({},"",a.getAttribute("href"));route()});document.querySelectorAll("[data-nav],.wordmark,.back-link,[data-go-archive]").forEach(a=>a.addEventListener("click",e=>{const href=a.getAttribute("href")||"#archive";if(href.startsWith("#")){e.preventDefault();history.pushState({},"",href);route()}}));document.querySelectorAll("[data-go-compare]").forEach(b=>b.addEventListener("click",()=>{history.pushState({},"","#comparison");route()}));window.addEventListener("popstate",route);window.addEventListener("hashchange",route);
